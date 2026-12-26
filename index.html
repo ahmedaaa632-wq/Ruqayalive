@@ -177,5 +177,86 @@ $('gm').innerHTML='🎁 هديتج: كل عام وإنتِ بألف خير يا 
 $('envw').onclick=()=>{if($('envw').classList.contains('open'))return;$('envw').classList.add('open');$('hn').style.display='none';setTimeout(()=>{$('paper').style.display='block';party()},750)};
 $('back').addEventListener('click',()=>{setTimeout(()=>{$('envw').classList.remove('open');$('paper').style.display='none';$('hn').style.display='block'},1000)});
 </script>
+<div id="bq" style="display:none;position:fixed;inset:0;z-index:10;background:#050104">
+<iframe id="bqf" title="باقة الورد" style="width:100%;height:100%;border:0" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;My Love بالحروف&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;باقة ورد أحمر مرسومة بحروف MY LOVE، تُدار بالسحب وتتفتّح باللمس. Letter-art rose bouquet you can rotate.&quot;&gt;
+&lt;style&gt;
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{margin:0;height:100%;background:#050104}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;canvas id=&quot;c&quot; role=&quot;img&quot; aria-label=&quot;باقة ورد من الحروف&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;),P=[];
+const off=document.createElement(&#x27;canvas&#x27;);off.width=560;off.height=850;const o=off.getContext(&#x27;2d&#x27;,{willReadFrequently:true});
+let n=0;
+function layer(paint,z,rose,step=7){
+  o.clearRect(0,0,560,850);paint();
+  const d=o.getImageData(0,0,560,850).data;
+  for(let Y=3;Y&lt;850;Y+=step)for(let X=3;X&lt;560;X+=step){const i=(Y*560+X)*4;
+    if(d[i+3]&gt;90)P.push({x:X-280,y:Y-450,z:typeof z==&#x27;function&#x27;?z(X,Y):z,col:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,ch:&#x27;MYLOVE&#x27;[n++%6],rose})}
+}
+const fill=(d,col)=&gt;{o.fillStyle=col;o.fill(new Path2D(d))},line=(d,col,w)=&gt;{o.strokeStyle=col;o.lineWidth=w;o.stroke(new Path2D(d))};
+// السيقان والأوراق
+layer(()=&gt;line(&#x27;M280 355Q270 500 280 700M180 330Q220 500 270 700M380 330Q330 500 290 700M115 365Q210 520 275 700M445 365Q350 520 290 700&#x27;,&#x27;#2f8a5c&#x27;,7),-25);
+layer(()=&gt;[&#x27;M215 470Q135 420 115 470Q165 505 215 470Z&#x27;,&#x27;M330 490Q410 420 445 465Q395 510 330 490Z&#x27;,&#x27;M245 550Q165 515 155 560Q205 590 245 550Z&#x27;,&#x27;M315 565Q390 520 410 565Q365 600 315 565Z&#x27;].forEach(d=&gt;fill(d,&#x27;#3fa370&#x27;)),10);
+// الأزهار البيضاء
+layer(()=&gt;{line(&#x27;M130 365Q115 280 85 240M150 360Q170 270 190 230M400 360Q420 275 455 240M380 360Q365 280 345 220M270 330Q260 250 280 205&#x27;,&#x27;#a89aa2&#x27;,4);
+  for(const[a,b]of[[85,240],[190,230],[455,240],[345,220],[280,205]]){o.fillStyle=&#x27;#fff0f6&#x27;;for(const[i,j]of[[0,0],[-11,-14],[13,-15],[20,7],[-17,9]]){o.beginPath();o.arc(a+i,b+j,7,0,7);o.fill()}}},-5,null,6);
+// الورود
+const petals=[[&#x27;M0 22C-48 18-58-28-20-49C-5-58 7-49 0-32C36-65 65-25 36 2C65 35 18 64-8 44C-40 57-65 19-39-5Z&#x27;,&#x27;#8e0a30&#x27;],
+[&#x27;M0 30C-38 20-45-13-17-34C-4-45 11-36 5-20C34-43 51-13 27 8C43 30 12 48-9 31C-30 41-46 13-27-4Z&#x27;,&#x27;#d60b48&#x27;],
+[&#x27;M0 22C-25 12-25-12-7-20C5-28 16-15 7-5C25-12 30 10 12 17C8 33-12 32-15 16Z&#x27;,&#x27;#ff4d88&#x27;],
+[&#x27;M0 13C-12 7-9-7 1-9C11-11 14 2 5 7C14 14 4 23-5 15Z&#x27;,&#x27;#ff9abb&#x27;]];
+[[145,325,1.12,20],[245,270,1.05,10],[355,300,1.15,25],[425,365,.92,30],[90,390,.85,15],[465,430,.78,20],[280,390,1.32,55]].forEach(([rx,ry,s,z])=&gt;
+  petals.forEach(([d,col],k)=&gt;layer(()=&gt;{o.save();o.translate(rx,ry);o.scale(s,s);fill(d,col);line(d,&#x27;#ffb1ca&#x27;,2);o.restore()},z+k*13,[rx-280,ry-450],6)));
+// التغليف والفيونكة والبطاقة
+const curve=(X)=&gt;55+60*Math.max(0,1-((X-280)/230)**2);
+layer(()=&gt;{const d=&#x27;M55 455Q170 480 280 470Q390 480 505 455L375 735Q280 790 185 735Z&#x27;;fill(d,&#x27;#8c0334&#x27;);line(d,&#x27;#ff8fb3&#x27;,8);
+  line(&#x27;M55 455L205 520L280 770M505 455L355 520L280 770&#x27;,&#x27;#ff5c91&#x27;,7)},curve,null,8);
+layer(()=&gt;{const a=&#x27;M280 700C205 625 130 650 175 710C205 750 250 720 280 700C350 620 430 650 390 710C360 750 310 720 280 700Z&#x27;,b=&#x27;M270 700L190 815L250 785L280 704L310 785L370 815L292 700Z&#x27;;
+  for(const d of[a,b]){fill(d,&#x27;#ee1458&#x27;);line(d,&#x27;#ffc2d6&#x27;,5)}},135);
+layer(()=&gt;fill(&#x27;M280 674C248 645 220 676 280 724C340 676 312 645 280 674Z&#x27;,&#x27;#ffe4ed&#x27;),150,null,6);
+layer(()=&gt;{const d=&#x27;M320 720L435 690L478 790L360 820Z&#x27;;fill(d,&#x27;#241019&#x27;);line(d,&#x27;#f6dce7&#x27;,6)},155,null,6);
+// قلوب طائرة
+const H=Array.from({length:45},(_,i)=&gt;({x:Math.random()*600-300,y:Math.random()*900,z:Math.random()*300-150,i}));
+let W,Ht,S,yaw=0,pitch=0,drag=null,moved=0,open=true,b=1;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;Ht=c.clientHeight;c.width=W*d;c.height=Ht*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/520,Ht/720)}
+addEventListener(&#x27;resize&#x27;,size);size();
+c.onpointerdown=e=&gt;{drag=[e.clientX,e.clientY];moved=0;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=&gt;{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);yaw=Math.max(-1.2,Math.min(1.2,yaw+dx*.008));pitch=Math.max(-.6,Math.min(.6,pitch+dy*.005));drag=[e.clientX,e.clientY]};
+c.onpointerup=()=&gt;{if(moved&lt;6)open=!open;drag=null};c.onpointercancel=()=&gt;drag=null;
+const still=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+function draw(t){
+  b+=((open?1:0)-b)*.04;
+  const a=yaw+(drag||still?0:Math.sin(t/1800)*.3),ca=Math.cos(a),sa=Math.sin(a),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const pr=(X,Y,Z)=&gt;{const u=X*ca+Z*sa,v=Z*ca-X*sa,w=Y*cp-v*sp,D=v*cp+Y*sp,k=1100/(1100-D);return[u*k,w*k,D,k]};
+  const list=P.map(p=&gt;{let X=p.x,Y=p.y;if(p.rose){const s=.45+.55*b;X=p.rose[0]+(X-p.rose[0])*s;Y=p.rose[1]+(Y-p.rose[1])*s}return[...pr(X,Y,p.z),p.col,p.ch]});
+  for(const h of H){const Y=(h.y+(still?0:t*.04))%900-460;list.push([...pr(h.x+Math.sin(t/900+h.i)*14,Y,h.z),&#x27;#ff2d6f&#x27;,h.i%3?&#x27;♥&#x27;:&#x27;MYLOVE&#x27;[h.i%6]])}
+  list.sort((m,q)=&gt;m[2]-q[2]);
+  x.clearRect(0,0,W,Ht);x.save();x.translate(W/2,Ht/2-10*S);x.scale(S,S);x.direction=&#x27;ltr&#x27;;x.textAlign=&#x27;center&#x27;;x.textBaseline=&#x27;middle&#x27;;
+  x.font=&#x27;900 10px monospace&#x27;;
+  for(const q of list){x.fillStyle=q[4];x.fillText(q[5],q[0],q[1])}
+  const g=pr(119,305,165);x.fillStyle=&#x27;#fff&#x27;;x.font=`italic bold ${30*g[3]}px Georgia,serif`;x.fillText(&#x27;My&#x27;,g[0]-4,g[1]-14);x.fillText(&#x27;Love&#x27;,g[0]+4,g[1]+18);
+  x.restore();requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<button class="btn ar" id="bqx" style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)">رجوع 🌹</button>
+</div>
+<script>
+$('gift').addEventListener('click',()=>{if(unlocked())setTimeout(()=>{$('bq').style.display='block';dispatchEvent(new Event('resize'));const f=$('bqf');f.srcdoc=f.srcdoc},900)});
+$('bqx').onclick=()=>{$('bq').style.display='none'};
+</script>
 </body>
 </html>
